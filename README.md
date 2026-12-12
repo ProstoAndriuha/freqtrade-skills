@@ -1,12 +1,31 @@
 # Freqtrade Skills
 
+[![test](https://github.com/emrebekar/freqtrade-skills/actions/workflows/test.yml/badge.svg)](https://github.com/emrebekar/freqtrade-skills/actions/workflows/test.yml)
+[![Freqtrade 2026.11](https://img.shields.io/badge/freqtrade-2026.11-blue)](https://github.com/freqtrade/freqtrade/releases/tag/2026.11)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-green)](LICENSE)
+
 **Describe your trading goal in one sentence, get a validated Freqtrade strategy, or an honest "not reachable".**
 
 ```
-/ft-goal "3% a month, max 10% drawdown, futures, can short"
+/ft-goal "2% a month, max 15% drawdown, futures, can short"
 ```
 
 The goal finder checks the goal is realistic, sets up a dry-run project, downloads two years of data, tunes six tested strategy templates on the first 70%, runs the lookahead/recursive gate and robustness checks on each, and judges the finalists once on the last 30% they never saw. It never starts a bot or turns dry-run off. Not affiliated with the Freqtrade project.
+
+Works in Claude Code, OpenAI Codex CLI, Cursor, Gemini CLI and GitHub Copilot. Quick install for Claude Code:
+
+```text
+/plugin marketplace add emrebekar/freqtrade-skills
+/plugin install freqtrade-skills@freqtrade-skills
+```
+
+Any other agent: `npx skills add emrebekar/freqtrade-skills` (more routes under [Install](#install)).
+
+### Why trust the numbers
+
+- **Gate before numbers.** No result counts until `freqtrade lookahead-analysis` and `freqtrade recursive-analysis` pass.
+- **One look at unseen data.** Parameters are tuned on the first 70% of the data; finalists are tested once on the last 30%, never re-tuned after that look.
+- **Cannot trade.** A hook blocks starting a bot and setting `dry_run` to false. CI runs every template against the pinned Freqtrade Docker image on spot and futures.
 
 Agent Skills (the open `SKILL.md` format) that help an AI coding agent develop [Freqtrade](https://www.freqtrade.io) strategies: set up and configure a bot, write strategies and callbacks, backtest, tune with hyperopt, use FreqAI, migrate old strategies, and check for lookahead bias and recursive-indicator bugs before anything runs on a live account. The skills work in any harness that supports Agent Skills; for the rest, `AGENTS.md` indexes them.
 
