@@ -21,6 +21,23 @@ Works in Claude Code, OpenAI Codex CLI, Cursor, Gemini CLI and GitHub Copilot. Q
 
 Any other agent: `npx skills add emrebekar/freqtrade-skills` (more routes under [Install](#install)).
 
+### Example: a real run
+
+Excerpt from the `goal-report.md` of an unedited headless run of the goal above (OKX futures, six USDT pairs, data to 2026-12-12):
+
+> **Result: no strategy reached the goal.** None of the six families passed the search-window checks, so no candidate reached the holdout test. The holdout data was never used.
+
+| Strategy type | Monthly return (search data) | Max drawdown | Holds up under stress tests? | Why it dropped |
+|---|---|---|---|---|
+| GoalTrend | 1.22% | 16.75% | yes | drawdown just over 15% |
+| GoalMomentum | 5.58% | 45.3% | yes | drawdown 3× the limit |
+| GoalSqueeze | 1.07% | 54.3% | no | lost money at double fees; one pair made all the profit |
+| GoalBreakout | 0.47% | 71.6% | no | profitable in only 1 of 3 periods |
+| GoalMeanReversion | lost 62% overall | 68.6% | no | lost money in every period |
+| GoalRange | 0.11% (30 trades) | 4.8% | no | profitable in only 1 of 3 periods |
+
+That is the point: about 600 parameter sets were tried, and the report says so instead of showing the best-looking one. A backtest is not a forecast.
+
 ### Why trust the numbers
 
 - **Gate before numbers.** No result counts until `freqtrade lookahead-analysis` and `freqtrade recursive-analysis` pass.
