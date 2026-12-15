@@ -28,5 +28,8 @@ done
 out=$($PY $V --root tests/fixtures/skills_good --agents tests/fixtures/skills_good/AGENTS.md --extras-root tests/fixtures/extras_good 2>&1); rc=$?
 [ "$rc" -eq 0 ] || { echo "FAIL extras good: exit $rc"; echo "$out"; fail=1; }
 
+out=$($PY $V --root tests/fixtures/skills_good --agents tests/fixtures/skills_good/AGENTS.md --extras-root tests/fixtures/extras_commands_only 2>&1); rc=$?
+[ "$rc" -eq 0 ] || { echo "FAIL extras commands only: exit $rc"; echo "$out"; fail=1; }
+
 [ "$fail" -eq 0 ] && echo "OK: validator self-test passed"
 exit $fail
